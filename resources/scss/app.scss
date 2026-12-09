@@ -1,0 +1,1099 @@
+@use "variables" as *;
+
+@import "bootstrap/scss/bootstrap";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+:root {
+  --sidebar-width: 264px;
+  --topbar-height: 64px;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+}
+
+// ============================================================
+// Layout admin (internal)
+// ============================================================
+.app-wrapper {
+  min-height: 100vh;
+}
+
+.app-sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--sidebar-width);
+  background: $dark;
+  color: #e7efe9;
+  display: flex;
+  flex-direction: column;
+  z-index: 1030;
+  transition: transform .2s ease;
+
+  .sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: 1rem 1.25rem;
+    color: #fff;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+  }
+
+  .sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding: .75rem .75rem 1.5rem;
+  }
+
+  .sidebar-heading {
+    font-size: .7rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: rgba(231, 239, 233, .45);
+    padding: .9rem .75rem .35rem;
+  }
+
+  .nav-link {
+    color: rgba(231, 239, 233, .85);
+    border-radius: $border-radius-sm;
+    padding: .55rem .75rem;
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    font-size: .9rem;
+
+    i { font-size: 1.05rem; width: 1.25rem; text-align: center; }
+
+    &:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+    &.active { background: $primary; color: #fff; }
+  }
+
+  .sidebar-footer {
+    padding: .75rem 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, .08);
+    text-align: center;
+
+    a {
+      font-size: .72rem;
+      color: rgba(231, 239, 233, .55);
+
+      &:hover { color: #fff; }
+    }
+  }
+}
+
+.app-topbar {
+  position: sticky;
+  top: 0;
+  height: var(--topbar-height);
+  background: #fff;
+  border-bottom: 1px solid rgba(16, 38, 28, .08);
+  display: flex;
+  align-items: center;
+  padding: 0 1.25rem;
+  z-index: 1020;
+  gap: 1rem;
+}
+
+.app-main-wrap {
+  margin-left: var(--sidebar-width);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  padding: 1.5rem;
+  flex: 1;
+}
+
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .4);
+  z-index: 1025;
+}
+
+@media (max-width: 991.98px) {
+  .app-sidebar { transform: translateX(-100%); }
+  .app-wrapper.sidebar-open .app-sidebar { transform: translateX(0); }
+  .app-wrapper.sidebar-open .sidebar-backdrop { display: block; }
+  .app-main-wrap { margin-left: 0; }
+}
+
+// ============================================================
+// Kartu statistik dashboard
+// ============================================================
+.stat-card {
+  border: 1px solid $card-border-color;
+  border-radius: $border-radius-lg;
+  padding: 1.1rem 1.25rem;
+  background: #fff;
+
+  .stat-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: $border-radius;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+  }
+
+  .stat-value { font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
+  .stat-label { color: #6b7a72; font-size: .82rem; }
+}
+
+// ============================================================
+// Badge status aspirasi
+// ============================================================
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .3rem .65rem;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 600;
+
+  &.status-diterima       { background: #e2e8f0; color: #334155; }
+  &.status-diverifikasi   { background: #dbeafe; color: #1d4ed8; }
+  &.status-dibahas        { background: #fef3c7; color: #b45309; }
+  &.status-disalurkan     { background: #ede9fe; color: #6d28d9; }
+  &.status-ditindaklanjuti{ background: #cffafe; color: #0e7490; }
+  &.status-selesai        { background: #dcfce7; color: #15803d; }
+
+  // Status rapat & tindak lanjut (modul Musyawarah & Rapat)
+  &.status-dijadwalkan    { background: #dbeafe; color: #1d4ed8; }
+  &.status-dibatalkan     { background: #fee2e2; color: #b91c1c; }
+  &.status-belum          { background: #e2e8f0; color: #334155; }
+  &.status-proses         { background: #fef3c7; color: #b45309; }
+
+  // Status temuan pengawasan pembangunan (ditindaklanjuti & selesai dipakai
+  // ulang dari status aspirasi di atas — warnanya sudah tepat)
+  &.status-terbuka            { background: #e2e8f0; color: #334155; }
+  &.status-menunggu_tanggapan { background: #fef3c7; color: #b45309; }
+
+  // Status verifikasi realisasi anggaran (modul APBDes & Kinerja)
+  &.status-belum_diverifikasi { background: #fef3c7; color: #b45309; }
+  &.status-terverifikasi      { background: #dcfce7; color: #15803d; }
+
+  // Status produk hukum (modul Produk Hukum & Administrasi)
+  &.status-rancangan { background: #e2e8f0; color: #334155; }
+  &.status-berlaku   { background: #dcfce7; color: #15803d; }
+  &.status-dicabut   { background: #fee2e2; color: #b91c1c; }
+
+  // Status usulan pembangunan (modul Partisipasi Masyarakat) — "diterima"
+  // dipakai ulang dari status aspirasi di atas.
+  &.status-dipertimbangkan { background: #fef3c7; color: #b45309; }
+  &.status-diakomodasi     { background: #dcfce7; color: #15803d; }
+  &.status-ditolak         { background: #fee2e2; color: #b91c1c; }
+}
+
+// ============================================================
+// Halaman publik — navbar
+// ============================================================
+$hijau-gelap: #0b4a34;
+$hijau-muda: #e7f3ec;
+
+.public-navbar {
+  background: #fff;
+  border-bottom: 1px solid rgba(16, 38, 28, .08);
+  padding-block: .6rem;
+  transition: background-color .2s ease, box-shadow .2s ease;
+
+  .brand-name {
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: $hijau-gelap;
+    letter-spacing: -.01em;
+  }
+
+  .nav-link {
+    position: relative;
+    color: #33463c;
+    font-weight: 500;
+    padding-block: .6rem;
+
+    &:hover { color: $primary; }
+
+    &.active {
+      color: $hijau-gelap;
+      font-weight: 700;
+
+      @include media-breakpoint-up(lg) {
+        &::after {
+          content: "";
+          position: absolute;
+          left: .5rem;
+          right: .5rem;
+          bottom: -.15rem;
+          height: 3px;
+          border-radius: 3px;
+          background: $primary;
+        }
+      }
+    }
+  }
+
+  .btn-nav-cta {
+    padding: .65rem 1.4rem;
+    border-radius: .6rem;
+    font-weight: 600;
+    background: $hijau-gelap;
+    border-color: $hijau-gelap;
+    box-shadow: 0 8px 18px rgba(11, 74, 52, .25);
+
+    &:hover { background: $primary; border-color: $primary; }
+  }
+
+  .nav-link-staf { font-size: 1.15rem; }
+}
+
+// Beranda: navbar transparan di atas hero, menjadi putih ketika digulir
+// atau ketika menu ponsel dibuka.
+.navbar-overlay {
+  background: transparent;
+  border-bottom-color: transparent;
+
+  &.navbar-scrolled,
+  &:has(.navbar-collapse.show),
+  &:has(.navbar-collapse.collapsing) {
+    background: rgba(255, 255, 255, .97);
+    border-bottom-color: rgba(16, 38, 28, .08);
+    box-shadow: 0 6px 20px rgba(16, 38, 28, .08);
+  }
+}
+
+.flash-wrap { padding-top: 1rem; }
+.navbar-overlay ~ .flash-wrap { padding-top: 6rem; }
+
+.brand-logo {
+  height: 52px;
+  width: auto;
+}
+
+// ============================================================
+// Beranda — hero gambar penuh + gelombang
+// ============================================================
+.hero-public {
+  position: relative;
+  overflow: hidden;
+  background: #f3f8f4;
+  padding: 7.5rem 0 10.5rem;
+  min-height: 600px;
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: 70% 40%;
+
+    // Kiri memudar ke putih agar teks terbaca; atas sedikit memutih
+    // agar navbar transparan tetap jelas.
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .75) 0%, rgba(255, 255, 255, 0) 22%),
+        linear-gradient(90deg, #f6faf7 0%, rgba(246, 250, 247, .96) 36%, rgba(246, 250, 247, .7) 50%, rgba(246, 250, 247, 0) 66%);
+    }
+  }
+
+  .hero-leaves {
+    position: absolute;
+    left: -95px;
+    top: 10px;
+    width: 300px;
+    height: auto;
+    z-index: 1;
+    fill: #9fc2a8;
+    opacity: .24;
+    filter: blur(.6px);
+    pointer-events: none;
+  }
+
+  .hero-content { position: relative; z-index: 2; }
+
+  .hero-title {
+    color: $hijau-gelap;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -.02em;
+    font-size: clamp(2.2rem, 1.3rem + 2.8vw, 3.6rem);
+    margin-bottom: 1rem;
+  }
+
+  .hero-subtitle {
+    color: #14281f;
+    font-weight: 700;
+    font-size: clamp(1.15rem, 1rem + .6vw, 1.5rem);
+    line-height: 1.3;
+    margin-bottom: .75rem;
+  }
+
+  .hero-desc {
+    max-width: 470px;
+    color: #3d5247;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin-bottom: 1.75rem;
+  }
+
+  .quote-card {
+    max-width: 300px;
+    margin-top: 3rem;
+    background: rgba(255, 255, 255, .88);
+    backdrop-filter: blur(6px);
+    border-radius: 1rem;
+    box-shadow: 0 18px 40px rgba(16, 38, 28, .18);
+    padding: 1.6rem 1.75rem;
+
+    .quote-icon {
+      display: block;
+      color: $hijau-gelap;
+      font-size: 2.6rem;
+      line-height: .8;
+      margin-bottom: .5rem;
+    }
+
+    blockquote { color: #1c2b24; font-size: 1rem; line-height: 1.55; }
+
+    figcaption {
+      color: #1c2b24;
+      font-weight: 700;
+      font-size: .8rem;
+
+      &::before {
+        content: "";
+        display: block;
+        width: 28px;
+        height: 2px;
+        background: $primary;
+        margin-bottom: .6rem;
+      }
+    }
+  }
+
+  .hero-wave {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 200px;
+    z-index: 1;
+
+    .hero-wave-fill { fill: $body-bg; }
+  }
+}
+
+.btn-hero {
+  padding: .85rem 1.6rem;
+  border-radius: .6rem;
+  font-weight: 700;
+  font-size: 1rem;
+
+  &.btn-primary {
+    background: $hijau-gelap;
+    border-color: $hijau-gelap;
+    box-shadow: 0 10px 22px rgba(11, 74, 52, .28);
+
+    &:hover { background: $primary; border-color: $primary; }
+  }
+}
+
+.btn-hero-outline {
+  background: #fff;
+  color: $hijau-gelap;
+  border: 1.5px solid $hijau-gelap;
+
+  &:hover { background: $hijau-gelap; color: #fff; }
+}
+
+@include media-breakpoint-down(lg) {
+  .hero-public {
+    padding: 7rem 0 13rem;
+    min-height: 0;
+
+    // Foto dibuat selebar ~2x layar dan menempel di bawah, supaya gunung
+    // dan permukiman tetap terlihat di bawah tombol (bukan hanya sawah).
+    .hero-bg {
+      background-size: 230% auto;
+      background-repeat: no-repeat;
+      background-position: 68% 100%;
+
+      &::after {
+        background: linear-gradient(180deg, #f6faf7 0%, rgba(246, 250, 247, .96) 50%, rgba(246, 250, 247, .4) 68%, rgba(246, 250, 247, 0) 82%);
+      }
+    }
+
+    .hero-wave { height: 110px; }
+    .hero-leaves { width: 220px; left: -80px; opacity: .2; }
+  }
+}
+
+// ============================================================
+// Beranda — layanan utama & statistik
+// ============================================================
+.layanan-section { padding: 1.5rem 0 3rem; }
+
+.section-title {
+  font-weight: 800;
+  color: $hijau-gelap;
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem);
+  margin-bottom: .5rem;
+
+  span { color: #1f8a55; }
+}
+
+.service-card {
+  display: flex;
+  gap: 1.1rem;
+  height: 100%;
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid $card-border-color;
+  border-radius: 1rem;
+  box-shadow: 0 6px 20px rgba(16, 38, 28, .05);
+  color: inherit;
+  transition: transform .15s ease, box-shadow .15s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(16, 38, 28, .1);
+
+    .service-link { gap: .25rem; }
+  }
+
+  .service-icon {
+    flex-shrink: 0;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    background: $hijau-muda;
+    color: $hijau-gelap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+  }
+
+  .service-body { display: flex; flex-direction: column; }
+
+  .service-title {
+    font-weight: 700;
+    color: #14281f;
+    font-size: 1rem;
+    margin-bottom: .4rem;
+  }
+
+  .service-desc {
+    color: #5b6d64;
+    font-size: .85rem;
+    line-height: 1.55;
+    margin-bottom: .9rem;
+  }
+
+  .service-link {
+    margin-top: auto;
+    color: $hijau-gelap;
+    font-weight: 700;
+    font-size: .85rem;
+  }
+}
+
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: #fff;
+  border: 1px solid $card-border-color;
+  border-radius: 1rem;
+  box-shadow: 0 6px 20px rgba(16, 38, 28, .05);
+  padding: 1.25rem .5rem;
+
+  .stats-item {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    padding: .25rem 1.25rem;
+
+    & + .stats-item { border-left: 1px solid rgba(16, 38, 28, .1); }
+  }
+
+  .stats-icon {
+    font-size: 2.1rem;
+    color: $hijau-gelap;
+    flex-shrink: 0;
+  }
+
+
+  .stats-value { font-weight: 800; font-size: 1.6rem; line-height: 1.1; color: #14281f; }
+  .stats-label { color: #5b6d64; font-size: .78rem; line-height: 1.35; }
+}
+
+@include media-breakpoint-down(lg) {
+  .stats-bar {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 1rem;
+
+    .stats-item + .stats-item { border-left: 0; }
+    .stats-item:last-child { grid-column: span 2; }
+  }
+}
+
+// ============================================================
+// Beranda — ajakan "Sampaikan Aspirasi Anda"
+// ============================================================
+.cta-section { padding-bottom: 3.5rem; }
+
+.cta-aspirasi {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.75rem 2.5rem;
+  border-radius: 1.25rem;
+  background: linear-gradient(110deg, #e3f1e8 0%, #eef6f1 55%, #e6f2ea 100%);
+  border: 1px solid rgba(15, 110, 79, .1);
+
+  .cta-illustration {
+    width: 190px;
+    flex-shrink: 0;
+  }
+
+  .cta-text {
+    flex: 1;
+    position: relative;
+    z-index: 1;
+
+    h2 {
+      font-weight: 800;
+      color: $hijau-gelap;
+      font-size: clamp(1.35rem, 1.1rem + .8vw, 1.75rem);
+      margin-bottom: .5rem;
+    }
+
+    p { color: #3d5247; max-width: 460px; }
+  }
+
+  .btn { position: relative; z-index: 1; }
+
+  .cta-illustration { position: relative; z-index: 1; }
+
+  .cta-leaf {
+    position: absolute;
+    right: -10px;
+    top: -10px;
+    bottom: -10px;
+    height: calc(100% + 20px);
+    width: 230px;
+    fill: #8fb89a;
+    color: #8fb89a;
+    opacity: .3;
+    pointer-events: none;
+  }
+}
+
+@include media-breakpoint-down(md) {
+  .cta-aspirasi {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.75rem 1.25rem;
+    gap: 1.25rem;
+
+    .cta-illustration { width: 150px; }
+    .cta-leaf { opacity: .14; }
+    .cta-text p { margin-inline: auto; }
+    .btn { width: 100%; }
+  }
+}
+
+// ============================================================
+// Footer publik
+// ============================================================
+.public-footer {
+  background: linear-gradient(180deg, #0d3b2a 0%, #0a3324 100%);
+  color: rgba(231, 239, 233, .8);
+  padding: 2.75rem 0 1.25rem;
+
+  a { color: rgba(231, 239, 233, .85); &:hover { color: #fff; } }
+
+  .brand-logo-footer { height: 92px; width: auto; }
+
+  .footer-tagline {
+    font-style: italic;
+    color: rgba(231, 239, 233, .8);
+    font-size: .9rem;
+    max-width: 300px;
+  }
+
+  .footer-heading {
+    color: #fff;
+    font-weight: 700;
+    font-size: .95rem;
+    margin-bottom: 1rem;
+  }
+
+  .footer-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem 0;
+  }
+
+  .footer-col {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 1.75rem;
+
+    & + .footer-col { border-left: 1px solid rgba(255, 255, 255, .15); }
+
+    i { color: #fff; margin-top: .15rem; }
+  }
+
+  .footer-col-brand { flex: 1.6 1 0; padding-left: 0; }
+
+  .footer-col-logo {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  .footer-kabupaten-logo { height: 110px; width: auto; }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .5rem;
+    margin-top: 2rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid rgba(255, 255, 255, .15);
+    font-size: .8rem;
+  }
+}
+
+@include media-breakpoint-down(lg) {
+  .public-footer {
+    .footer-col {
+      flex: 1 1 50%;
+      padding-inline: 0 1rem;
+
+      & + .footer-col { border-left: 0; }
+    }
+
+    .footer-col-brand { flex-basis: 100%; }
+    .footer-col-logo { justify-content: flex-start; }
+    .brand-logo-footer { height: 72px; }
+    .footer-kabupaten-logo { height: 80px; }
+  }
+}
+
+// ============================================================
+// Kalender rapat
+// ============================================================
+.calendar-table {
+  table-layout: fixed;
+
+  th, td { border-color: $card-border-color; }
+}
+
+.calendar-cell {
+  height: 110px;
+  vertical-align: top;
+  padding: .4rem;
+  overflow: hidden;
+}
+
+.calendar-today {
+  background: rgba(15, 110, 79, .06);
+}
+
+.calendar-pill {
+  font-size: .7rem;
+  padding: .15rem .4rem;
+  border-radius: $border-radius-sm;
+  text-decoration: none;
+  font-weight: 600;
+
+  &.status-dijadwalkan { background: #dbeafe; color: #1d4ed8; }
+  &.status-selesai     { background: #dcfce7; color: #15803d; }
+  &.status-dibatalkan  { background: #fee2e2; color: #b91c1c; text-decoration: line-through; }
+}
+
+@media (max-width: 767.98px) {
+  .calendar-cell { height: 80px; }
+  .calendar-pill { font-size: .62rem; }
+}
+
+.ticket-result {
+  border: 1px solid $card-border-color;
+  border-radius: $border-radius-lg;
+  background: #fff;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 1.75rem;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: .4rem;
+    top: .35rem;
+    bottom: .35rem;
+    width: 2px;
+    background: $card-border-color;
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 1.25rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: -1.75rem;
+      top: .2rem;
+      width: .7rem;
+      height: .7rem;
+      border-radius: 50%;
+      background: $primary;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px $primary;
+    }
+
+    &:last-child { padding-bottom: 0; }
+  }
+}
+
+// ============================================================
+// Bagan struktur organisasi BPD
+// ============================================================
+.bagan-struktur {
+  --bagan-garis: #1b1b1b;
+  --bagan-sambung: 26px;
+
+  .bagan-judul {
+    background: #d90f1c;
+    border: 3px solid var(--bagan-garis);
+    color: #fff;
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: 800;
+    line-height: 1.35;
+    padding: .8rem 1rem;
+    font-size: clamp(.85rem, .6rem + 1vw, 1.35rem);
+  }
+
+  .bagan-badan { padding: 1.75rem 0 .5rem; overflow-x: auto; }
+
+  .bagan-baris {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    margin: 0 auto;
+    padding-top: var(--bagan-sambung);
+
+    // Penghubung dari baris di atasnya (batang tengah).
+    &::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      height: var(--bagan-sambung);
+      border-left: 3px solid var(--bagan-garis);
+      transform: translateX(-1.5px);
+    }
+
+    &.bagan-pertama { padding-top: 0; &::before { display: none; } }
+  }
+
+  .bagan-sel { flex: 0 1 215px; min-width: 150px; position: relative; padding-inline: .45rem; }
+
+  .bagan-kotak {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    background: #f4f7fc;
+    border: 2.5px solid var(--bagan-garis);
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: #111;
+
+    .bagan-jabatan {
+      padding: .45rem .5rem;
+      font-size: clamp(.78rem, .65rem + .35vw, .98rem);
+      line-height: 1.2;
+      border-bottom: 2.5px solid var(--bagan-garis);
+      min-height: 2.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    // Nama rata tengah vertikal, supaya kotak tanpa foto sejajar dengan yang berfoto.
+    display: flex;
+    flex-direction: column;
+    .bagan-isi { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: .55rem .5rem; }
+    .bagan-nama { font-size: clamp(.78rem, .65rem + .35vw, .98rem); }
+
+    .bagan-foto {
+      display: block;
+      width: 5.5rem;
+      height: 5.5rem;
+      margin: 0 auto .5rem;
+      object-fit: cover;
+      border: 2px solid var(--bagan-garis);
+      border-radius: .35rem;
+      background: #fff;
+    }
+
+    &.bagan-inti .bagan-jabatan { background: #8ec5f5; }
+    &.bagan-bidang .bagan-jabatan { background: #8fd68f; min-height: 4.6rem; }
+  }
+
+  // ---- Baris bercabang (mis. kelima bidang) ----
+  .bagan-cabang {
+    .bagan-sel::before {
+      content: "";
+      position: absolute;
+      top: calc(var(--bagan-sambung) * -1);
+      height: var(--bagan-sambung);
+      left: 50%;
+      border-left: 3px solid var(--bagan-garis);
+      transform: translateX(-1.5px);
+    }
+
+    // Garis datar sepanjang baris, menghubungkan pusat kotak ke kotak.
+    .bagan-sel::after {
+      content: "";
+      position: absolute;
+      top: calc(var(--bagan-sambung) * -1);
+      left: 0;
+      right: 0;
+      border-top: 3px solid var(--bagan-garis);
+    }
+
+    .bagan-sel:first-child::after { left: 50%; }
+    .bagan-sel:last-child::after { right: 50%; }
+  }
+
+  // ---- Dua pengurus di kiri & kanan batang ----
+  .bagan-samping {
+    justify-content: space-between;
+    padding-inline: 0;
+
+    .bagan-sel { flex: 0 1 300px; }
+
+    // Batang tengah terus turun melewati baris ini.
+    &::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      border-left: 3px solid var(--bagan-garis);
+      transform: translateX(-1.5px);
+    }
+
+    // Garis datar penuh dari kotak kiri ke kotak kanan, setinggi batas judul-nama.
+    background: linear-gradient(var(--bagan-garis), var(--bagan-garis)) center calc(var(--bagan-sambung) + 2.4rem) / calc(100% - .9rem) 3px no-repeat;
+    margin-bottom: 1.4rem;
+  }
+}
+
+// Ponsel: kotak menumpuk satu kolom dengan garis di kiri, tanpa geser mendatar.
+// screen: saat dicetak (lebar kertas sempit) tata letak bagan harus tetap desktop.
+@media screen and (max-width: 767.98px) {
+  .bagan-struktur {
+    .bagan-badan { overflow-x: visible; padding-left: .75rem; }
+
+    .bagan-baris,
+    .bagan-baris.bagan-samping {
+      flex-direction: column;
+      align-items: stretch;
+      padding-top: .9rem;
+      padding-left: 1rem;
+      border-left: 3px solid var(--bagan-garis);
+
+      &::before, &::after { display: none; }
+      &.bagan-pertama { padding-top: 0; }
+    }
+
+    .bagan-sel { flex: none; padding-inline: 0; margin-bottom: .6rem; }
+
+    .bagan-cabang .bagan-sel::before,
+    .bagan-cabang .bagan-sel::after { display: none; }
+    .bagan-baris.bagan-samping { background: none; margin-bottom: 0; }
+    .bagan-samping .bagan-sel { flex: none; }
+
+    .bagan-kotak.bagan-bidang .bagan-jabatan { min-height: 0; }
+  }
+}
+
+@media print {
+  @page { size: A4 landscape; margin: 10mm; }
+
+  // Hanya halaman yang memuat bagan; halaman cetak lain tidak terpengaruh.
+  body:has(.bagan-struktur) * { visibility: hidden; }
+  body:has(.bagan-struktur) .bagan-struktur,
+  body:has(.bagan-struktur) .bagan-struktur * { visibility: visible; }
+  .bagan-struktur { position: absolute; left: 0; top: 0; width: 100%; }
+  .bagan-struktur .bagan-badan { overflow: visible; }
+  // Kotak boleh menyusut mengikuti lebar kertas agar tidak terpotong.
+  .bagan-struktur .bagan-sel { min-width: 0; flex: 1 1 0; max-width: 215px; }
+  .bagan-struktur .bagan-samping .bagan-sel { max-width: 300px; }
+  .bagan-struktur .bagan-kotak .bagan-foto { width: 4rem; height: 4rem; }
+  .bagan-struktur .bagan-judul,
+  .bagan-struktur .bagan-jabatan { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+// Iklan Desanta pada halaman staf — lihat App\Http\Controllers\IklanController
+// dan App\Http\Middleware\TampilkanIklan. Berhenti tampil begitu pemasangan
+// berlisensi; lihat Pengaturan > Lisensi BPD Digital.
+//
+// Gradien berkilau + gambar mengambang + judul berjalan SENGAJA (permintaan
+// eksplisit pemilik aplikasi: banner yang sebelumnya datar/pucat kurang
+// menarik perhatian). Animasi dimatikan otomatis bagi pengguna yang mengatur
+// prefers-reduced-motion, supaya tetap aksesibel.
+.iklan-desanta {
+  position: sticky;
+  bottom: 0;
+  z-index: 1030;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .75rem 1.1rem;
+  background: linear-gradient(120deg, #ffb703, #fb8500, #ffb703);
+  background-size: 200% 100%;
+  border-top: 2px solid #e85d04;
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, .18);
+  font-size: 1rem;
+  color: #3a1d00;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: iklanKilau 6s linear infinite;
+  }
+
+  &-tautan {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    flex: 1 1 auto;
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+
+    &:hover .iklan-desanta-judul { text-decoration: underline; }
+  }
+
+  &-gambar {
+    width: 3.4rem;
+    height: 3.4rem;
+    object-fit: cover;
+    border-radius: .5rem;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .3);
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: iklanMengambang 2.4s ease-in-out infinite;
+    }
+  }
+
+  &-teks {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.3;
+    overflow: hidden;
+  }
+
+  &-judul {
+    font-weight: 700;
+    font-size: 1.05rem;
+    white-space: nowrap;
+    display: inline-block;
+
+    @media (prefers-reduced-motion: no-preference) {
+      padding-left: 100%;
+      animation: iklanBerjalan 9s linear infinite;
+    }
+  }
+
+  &-harga { color: #4a2600; font-weight: 700; }
+
+  &-label {
+    flex-shrink: 0;
+    font-size: .75rem;
+    text-transform: uppercase;
+    color: #fff;
+    background: rgba(0, 0, 0, .25);
+    border: 1px solid rgba(255, 255, 255, .5);
+    border-radius: .3rem;
+    padding: .1rem .45rem;
+  }
+
+  &-hapus {
+    flex-shrink: 0;
+    font-size: .85rem;
+    color: #3a1d00;
+    text-decoration: underline;
+    white-space: nowrap;
+  }
+}
+
+@keyframes iklanKilau {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes iklanMengambang {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes iklanBerjalan {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+// Popup iklan berkala (lihat IklanController::markupPopup() + data-iklan-popup
+// pada app.js). Pakai komponen .iklan-desanta-* yang sama, diperbesar dan
+// dipusatkan — tapi TANPA judul berjalan/gambar mengambang ala banner: produk
+// di sini sudah jadi fokus tunggal perhatian pengguna (modal), jadi judul
+// dibiarkan diam dan boleh melipat ke baris baru supaya terbaca penuh.
+.iklan-desanta-popup {
+  .iklan-desanta-gambar {
+    width: 100%;
+    max-width: 26rem;
+    height: auto;
+    object-fit: contain;
+    border-radius: .75rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .2);
+    animation: none;
+  }
+
+  .iklan-desanta-judul {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    font-size: 1.1rem;
+    display: block;
+    padding-left: 0;
+    animation: none;
+  }
+}

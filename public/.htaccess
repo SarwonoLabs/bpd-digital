@@ -1,0 +1,39 @@
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # --- Pengerasan ------------------------------------------------------
+    # Satu-satunya skrip yang boleh dijalankan dari web adalah index.php.
+    # Berkas PHP lain di bawah public/ hampir pasti tanaman penyerang:
+    # webshell, pembuat halaman spam, dan sejenisnya.
+    RewriteRule ^(?!index\.php$).+\.(php[0-9]?|phtml|pht|phar|phps|inc|cgi|pl|py|sh|asp|aspx|jsp)$ - [F,L,NC]
+
+    # Berkas tersembunyi (.env, .git, .user.ini, ...) kecuali .well-known
+    # untuk validasi sertifikat SSL.
+    RewriteRule (^|/)\.(?!well-known(/|$)) - [F,L]
+
+    # Cadangan, log, dan arsip tidak pernah boleh diunduh dari web.
+    RewriteRule \.(env|log|sql|sqlite|bak|backup|old|orig|save|swp|tmp|dist|ini|zip|tar|gz|tgz|rar|7z)$ - [F,L,NC]
+    # --------------------------------------------------------------------
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Handle X-XSRF-Token Header
+    RewriteCond %{HTTP:x-xsrf-token} .
+    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Send Requests To Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
