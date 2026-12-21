@@ -42,12 +42,15 @@
 <body>
     <div class="toolbar-cetak">
         <button type="button" class="btn btn-primary btn-sm" data-cetak><i class="bi bi-printer me-1"></i>Cetak / Simpan sebagai PDF</button>
-        <a href="{{ route('buku.index') }}" class="btn btn-outline-secondary btn-sm">Kembali</a>
+        <a href="@yield('kembali', route('buku.index'))" class="btn btn-outline-secondary btn-sm">Kembali</a>
         @yield('penyaring')
+        <x-kontrol-kop-surat />
         <x-kontrol-pengesahan />
     </div>
 
     <div class="lembar-buku">
+        <x-kop-surat />
+
         <h1>Administrasi BPD<br>@yield('judul')<br>@yield('tahun-judul')</h1>
         <div class="sub">Desa {{ setting('identitas.nama_desa') }}, Kecamatan {{ setting('identitas.kecamatan') }}, Kabupaten {{ setting('identitas.kabupaten') }}</div>
 

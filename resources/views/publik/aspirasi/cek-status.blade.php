@@ -5,7 +5,7 @@
 @section('content')
 <div class="container py-5">
     <div class="row justify-content-center">
-        <div class="col-lg-8">
+        <div class="col-12 col-lg-8">
             <div class="card border-0 shadow-sm mb-4">
                 <div class="card-body p-4 p-md-5">
                     <h1 class="h4 fw-bold mb-1">Cek Status Aspirasi</h1>

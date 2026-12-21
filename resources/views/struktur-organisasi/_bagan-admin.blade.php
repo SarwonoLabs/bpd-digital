@@ -122,6 +122,7 @@
             </div>
             <div class="d-flex align-items-center gap-2">
                 <a href="{{ route('publik.struktur.arsip', $a) }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary">Lihat</a>
+                <a href="{{ route('struktur-organisasi.serah-terima', $a) }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary"><i class="bi bi-file-earmark-text me-1"></i>Serah Terima</a>
                 <form method="POST" action="{{ route('bagan-struktur.arsip.hapus', $a) }}" data-konfirmasi="Hapus arsip periode {{ $a->nama }} beserta fotonya? Tidak dapat dikembalikan.">
                     @csrf @method('DELETE')
                     <button class="btn btn-sm btn-outline-danger" aria-label="Hapus arsip"><i class="bi bi-trash"></i></button>

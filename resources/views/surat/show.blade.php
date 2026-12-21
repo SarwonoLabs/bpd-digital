@@ -15,15 +15,20 @@
                     <span class="badge {{ $surat->arah === 'masuk' ? 'bg-primary-subtle text-primary' : 'bg-secondary-subtle text-secondary-emphasis' }} mb-2">{{ $surat->labelArah() }}</span>
                     <h1 class="h5 fw-bold mb-0">{{ $surat->perihal }}</h1>
                 </div>
-                @if ($bolehKelola)
-                    <div class="d-flex gap-2">
+                <div class="d-flex gap-2">
+                    @if ($surat->arah === 'masuk')
+                        <a href="{{ route('surat.disposisi', $surat) }}" target="_blank" class="btn btn-sm btn-outline-secondary">
+                            <i class="bi bi-printer me-1"></i>Lembar Disposisi
+                        </a>
+                    @endif
+                    @if ($bolehKelola)
                         <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#ubahSurat"><i class="bi bi-pencil me-1"></i>Ubah</button>
                         <form method="POST" action="{{ route('surat.destroy', $surat) }}" data-konfirmasi="Hapus surat ini beserta semua berkasnya? Tidak dapat dikembalikan.">
                             @csrf @method('DELETE')
                             <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
                         </form>
-                    </div>
-                @endif
+                    @endif
+                </div>
             </div>
 
             <dl class="row small mb-0">

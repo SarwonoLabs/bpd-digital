@@ -8,9 +8,18 @@
         @endforeach
     </select>
 </div>
-<div class="col-sm-5">
+<div class="col-sm-4">
     <label class="form-label small mb-1">Nomor surat</label>
     <input type="text" name="nomor_surat" class="form-control form-control-sm" maxlength="100" required value="{{ old('nomor_surat', $surat?->nomor_surat) }}" placeholder="Contoh: 005/01/2026">
+</div>
+<div class="col-sm-3">
+    <label class="form-label small mb-1">Kode klasifikasi <span class="text-muted">(opsional, Perbup 25/2024)</span></label>
+    <input type="text" name="kode_klasifikasi" class="form-control form-control-sm" list="daftarKlasifikasiSurat" maxlength="20" value="{{ old('kode_klasifikasi', $surat?->kode_klasifikasi) }}" placeholder="Contoh: 100.3.3">
+    <datalist id="daftarKlasifikasiSurat">
+        @foreach (\App\Support\KlasifikasiSurat::daftar() as $kode => $uraian)
+            <option value="{{ $kode }}">{{ $uraian }}</option>
+        @endforeach
+    </datalist>
 </div>
 <div class="col-sm-2">
     <label class="form-label small mb-1">Tanggal surat</label>
@@ -45,11 +54,24 @@
         @endforeach
     </select>
 </div>
-<div class="col-sm-6">
-    <label class="form-label small mb-1">Disposisi <span class="text-muted">(opsional)</span></label>
+
+<div class="col-sm-3">
+    <label class="form-label small mb-1">Sifat <span class="text-muted">(surat masuk)</span></label>
+    <select name="sifat" class="form-select form-select-sm">
+        @foreach (\App\Models\Surat::SIFAT as $nilai => $label)
+            <option value="{{ $nilai }}" @selected(old('sifat', $surat?->sifat ?? 'biasa') === $nilai)>{{ $label }}</option>
+        @endforeach
+    </select>
+</div>
+<div class="col-sm-5">
+    <label class="form-label small mb-1">Disposisi <span class="text-muted">(opsional, isi/instruksi)</span></label>
     <input type="text" name="disposisi" class="form-control form-control-sm" maxlength="1000" value="{{ old('disposisi', $surat?->disposisi) }}">
 </div>
-<div class="col-sm-6">
+<div class="col-sm-4">
+    <label class="form-label small mb-1">Diteruskan kepada <span class="text-muted">(opsional, surat masuk)</span></label>
+    <input type="text" name="diteruskan_kepada" class="form-control form-control-sm" maxlength="255" value="{{ old('diteruskan_kepada', $surat?->diteruskan_kepada) }}" placeholder="Contoh: Sekretaris BPD">
+</div>
+<div class="col-sm-12">
     <label class="form-label small mb-1">Keterangan <span class="text-muted">(opsional)</span></label>
     <input type="text" name="keterangan" class="form-control form-control-sm" maxlength="255" value="{{ old('keterangan', $surat?->keterangan) }}">
 </div>

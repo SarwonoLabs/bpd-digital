@@ -5,7 +5,7 @@
 @section('content')
 <div class="container py-5">
     <div class="row justify-content-center">
-        <div class="col-lg-9">
+        <div class="col-12 col-lg-9">
             <div class="mb-4">
                 <a href="{{ route('publik.partisipasi.usulan') }}" class="small text-muted"><i class="bi bi-arrow-left me-1"></i>Kembali ke usulan pembangunan</a>
             </div>
@@ -16,7 +16,7 @@
             </p>
 
             <div class="row g-4">
-                <div class="col-md-6">
+                <div class="col-12 col-md-6">
                     <div class="card border-0 shadow-sm h-100">
                         <div class="card-body p-4">
                             <h2 class="h6 fw-bold mb-3">Per Kategori</h2>
@@ -31,7 +31,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6">
+                <div class="col-12 col-md-6">
                     <div class="card border-0 shadow-sm h-100">
                         <div class="card-body p-4">
                             <h2 class="h6 fw-bold mb-3">Per Dusun</h2>

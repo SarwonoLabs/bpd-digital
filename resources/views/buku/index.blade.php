@@ -6,7 +6,7 @@
 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
     <div>
         <h1 class="h4 fw-bold mb-1">Buku Administrasi BPD</h1>
-        <p class="text-muted small mb-0">Lima buku administrasi BPD siap cetak. Isinya diambil otomatis dari data yang sudah dicatat — tidak perlu mengetik ulang.</p>
+        <p class="text-muted small mb-0">Buku administrasi BPD siap cetak. Isinya diambil otomatis dari data yang sudah dicatat — tidak perlu mengetik ulang.</p>
     </div>
     <form method="GET" class="d-flex align-items-center gap-2">
         <label class="small text-muted mb-0" for="tahun">Tahun</label>
@@ -30,6 +30,12 @@
          'isi' => 'Surat masuk dan surat keluar berurutan menurut tanggal.', 'sumber' => 'Arsip Surat'],
         ['no' => 5, 'judul' => 'Ekspedisi BPD', 'ikon' => 'bi-send', 'rute' => route('buku.ekspedisi', ['tahun' => $tahun]), 'jumlah' => $jumlah['ekspedisi'].' surat keluar',
          'isi' => 'Pengiriman surat keluar: tanggal kirim, nomor, perihal.', 'sumber' => 'Arsip Surat'],
+        ['no' => 6, 'judul' => 'Keputusan Musyawarah Desa', 'ikon' => 'bi-people-fill', 'rute' => route('buku.musdes', ['tahun' => $tahun]), 'jumlah' => $jumlah['musdes'].' Musdes',
+         'isi' => 'Hasil Musyawarah Desa kategori strategis: hari/tanggal, tentang, pokok keputusan.', 'sumber' => 'Daftar Rapat (Musyawarah Desa)'],
+        ['no' => 7, 'judul' => 'Keputusan Musrenbangdes', 'ikon' => 'bi-signpost-split', 'rute' => route('buku.musrenbang', ['tahun' => $tahun]), 'jumlah' => $jumlah['musrenbang'].' Musrenbangdes',
+         'isi' => 'Hasil Musyawarah Perencanaan Pembangunan Desa: pokok usulan/kegiatan dan materi yang ditetapkan.', 'sumber' => 'Daftar Rapat (Musyawarah Desa)'],
+        ['no' => 8, 'judul' => 'Register Pengawasan & Tindak Lanjut', 'ikon' => 'bi-eye', 'rute' => route('buku.pengawasan', ['tahun' => $tahun]), 'jumlah' => $jumlah['pengawasan'].' temuan',
+         'isi' => 'Temuan pengawasan pembangunan desa beserta rekomendasi dan riwayat tindak lanjutnya.', 'sumber' => 'Pengawasan Pembangunan'],
     ];
 @endphp
 

@@ -20,6 +20,7 @@
     <div class="col-sm-4 col-lg-3">
         <select name="status" class="form-select form-select-sm" data-kirim-otomatis>
             <option value="">Semua Status</option>
+            <option value="berjalan" @selected($filterStatus === 'berjalan')>Sedang Berjalan (belum selesai)</option>
             @foreach ($statusList as $status)
                 <option value="{{ $status }}" @selected($filterStatus === $status)>{{ status_aspirasi_label($status) }}</option>
             @endforeach

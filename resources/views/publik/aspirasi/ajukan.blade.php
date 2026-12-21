@@ -5,7 +5,7 @@
 @section('content')
 <div class="container py-5">
     <div class="row justify-content-center">
-        <div class="col-lg-8">
+        <div class="col-12 col-lg-8">
 
             @if (session('tiket'))
                 <div class="ticket-result p-4 p-md-5 mb-4 text-center">

@@ -44,10 +44,13 @@
     <div class="toolbar-cetak">
         <button type="button" class="btn btn-primary btn-sm" data-cetak><i class="bi bi-printer me-1"></i>Cetak / Simpan sebagai PDF</button>
         <a href="{{ route('rapat.show', $rapat) }}" class="btn btn-outline-secondary btn-sm">Kembali</a>
+        <x-kontrol-kop-surat />
         <x-kontrol-pengesahan />
     </div>
 
     <div class="lembar-laporan">
+        <x-kop-surat />
+
         <h1>Laporan Kegiatan<br>Badan Permusyawaratan Desa (BPD)</h1>
         <div class="sub">Desa {{ setting('identitas.nama_desa') }}, Kecamatan {{ setting('identitas.kecamatan') }}, Kabupaten {{ setting('identitas.kabupaten') }}</div>
 

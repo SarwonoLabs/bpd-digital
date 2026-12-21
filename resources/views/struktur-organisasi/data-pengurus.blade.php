@@ -49,10 +49,13 @@
                 </select>
             </form>
         @endif
+        <x-kontrol-kop-surat />
         <x-kontrol-pengesahan />
     </div>
 
     <div class="lembar-data">
+        <x-kop-surat />
+
         <h1>Data Pengurus Badan Permusyawaratan Desa (BPD)</h1>
         <div class="sub">Desa {{ setting('identitas.nama_desa') }}, Kecamatan {{ setting('identitas.kecamatan') }}, Kabupaten {{ setting('identitas.kabupaten') }} — Periode {{ $periode->nama }}</div>
 

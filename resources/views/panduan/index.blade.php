@@ -11,6 +11,19 @@
     </p>
 </div>
 
+<div class="stat-card mb-4">
+    <h2 class="h6 fw-bold mb-3"><i class="bi bi-flag me-2"></i>Langkah Pertama Memakai Aplikasi</h2>
+    <p class="small text-muted">Baru pertama kali memakai BPD Digital? Ikuti urutan ini dari awal:</p>
+    <ol class="small mb-0">
+        <li class="mb-2"><strong>Masuk</strong> dengan akun yang diberikan Superadmin/Ketua BPD. Bila kata sandi dinilai masih lemah, Anda akan diarahkan untuk menggantinya dulu lewat menu <strong>Profil Saya</strong> sebelum bisa memakai menu lain.</li>
+        <li class="mb-2"><strong>Lengkapi identitas desa</strong> (nama desa, kecamatan, kabupaten, alamat, logo) di menu <strong>Pengaturan Sistem</strong> — menu ini hanya bisa dibuka akun Superadmin. Identitas ini otomatis muncul di kop surat, buku administrasi, dan semua dokumen cetak.</li>
+        <li class="mb-2"><strong>Susun Struktur Organisasi</strong>: tambahkan kotak Ketua, Wakil Ketua, Sekretaris, Anggota, dan Bidang pada menu <strong>Struktur Organisasi</strong>, lalu lengkapi biodata masing-masing (NIK/KK tersimpan terenkripsi) untuk keperluan Buku Anggota dan dokumen tanda tangan.</li>
+        <li class="mb-2"><strong>Buat akun staf lain</strong> lewat menu <strong>Akun Pengguna</strong> (hanya bisa dibuka Ketua BPD atau Superadmin) sesuai peran masing-masing (Sekretaris, Anggota, atau akun Pemerintah Desa).</li>
+        <li class="mb-2">Setelah itu, mulai catat kegiatan sehari-hari: rapat/musyawarah, surat masuk-keluar, aspirasi warga, dan pengawasan pembangunan — detail tiap modul ada pada bagian di bawah ini.</li>
+        <li class="mb-0">Sewaktu-waktu butuh dokumen cetak (buku administrasi, surat, laporan kinerja, dsb.), buka modulnya lalu tekan tombol <strong>Cetak</strong> — hasilnya siap ditandatangani basah atau disimpan sebagai PDF.</li>
+    </ol>
+</div>
+
 <div class="stat-card">
     <div class="accordion" id="panduanStaf">
 
@@ -39,12 +52,16 @@
             </h2>
             <div id="s2" class="accordion-collapse collapse" data-bs-parent="#panduanStaf">
                 <div class="accordion-body small">
-                    <ul class="mb-0">
-                        <li><strong>Daftar Rapat</strong> dan <strong>Kalender Rapat</strong> menampilkan agenda yang sudah dibuat. Pengurus inti (Ketua/Sekretaris/Anggota) dapat membuat rapat baru beserta bahan rapat.</li>
-                        <li>Pada halaman detail rapat: tandai kehadiran peserta, tulis notulen, catat keputusan, dan buat tindak lanjut beserta status penyelesaiannya.</li>
-                        <li>Dokumentasi foto kegiatan dapat diunggah pada halaman detail rapat, dan berita acara dapat dicetak dari sana juga.</li>
-                        <li>Centang <strong>"Publikasikan"</strong> pada rapat (musyawarah desa) agar jadwal dan hasilnya dapat dilihat warga di halaman Partisipasi publik.</li>
-                    </ul>
+                    <p class="fw-semibold mb-1">Langkah membuat dan menuntaskan satu rapat:</p>
+                    <ol>
+                        <li>Buka <strong>Daftar Rapat</strong> (atau <strong>Kalender Rapat</strong>) lalu tekan tambah. Pilih <strong>Jenis Rapat</strong>: Rapat Internal, Musyawarah Desa, atau Kegiatan Pihak Lain.</li>
+                        <li>Jika jenisnya <strong>Musyawarah Desa</strong>, pilih juga <strong>Kategori</strong>: <em>Strategis</em> (musdes biasa — penetapan Perdes, pengisian BPD, dsb.) atau <em>Musrenbangdes</em> (perencanaan pembangunan) — pilihan ini menentukan rapat masuk ke Buku Keputusan Musdes atau Buku Keputusan Musrenbangdes.</li>
+                        <li>Sebelum hari-H, cetak <strong>Surat Undangan</strong> dari halaman detail rapat (tombol di toolbar) untuk dikirim ke peserta/pihak terkait.</li>
+                        <li>Gunakan <strong>Daftar Periksa</strong> (tombol di halaman detail rapat) untuk mengecek kelengkapan dokumen musyawarah — otomatis menandai ☑/☐ untuk agenda, surat terkait, daftar hadir, dokumentasi, notulen, dan keputusan.</li>
+                        <li>Saat/sesudah rapat: tandai kehadiran peserta, tulis notulen, catat keputusan, dan buat tindak lanjut beserta status penyelesaiannya — semua ada di halaman detail rapat.</li>
+                        <li>Unggah dokumentasi foto kegiatan, lalu cetak <strong>Berita Acara</strong>/<strong>Laporan</strong> dari halaman yang sama.</li>
+                        <li>Centang <strong>"Publikasikan"</strong> pada musyawarah desa agar jadwal dan hasilnya dapat dilihat warga di halaman Partisipasi publik.</li>
+                    </ol>
                 </div>
             </div>
         </div>
@@ -91,12 +108,62 @@
             </h2>
             <div id="s5" class="accordion-collapse collapse" data-bs-parent="#panduanStaf">
                 <div class="accordion-body small">
+                    <p class="fw-semibold mb-1">Mencatat surat:</p>
+                    <ol>
+                        <li>Buka <strong>Arsip Surat</strong> → tambah, pilih arah (masuk/keluar), isi nomor, tanggal, dan <strong>Kode Klasifikasi</strong> (ketik beberapa huruf untuk melihat saran kode resmi) serta <strong>Sifat</strong> (Biasa/Segera/Sangat Segera).</li>
+                        <li>Untuk surat <strong>masuk</strong>, isi juga "Diteruskan kepada" dan catatan disposisi bila sudah ada instruksi pimpinan, lalu cetak <strong>Lembar Disposisi</strong> dari halaman detail surat — tombol ini hanya muncul untuk surat masuk.</li>
+                        <li>Lampirkan berkas/scan surat pada halaman detail bila diperlukan.</li>
+                    </ol>
+                    <p class="fw-semibold mb-1 mt-3">Buku Administrasi &amp; laporan siap cetak:</p>
                     <ul class="mb-0">
-                        <li><strong>Register Produk Hukum</strong> mencatat Perdes/Keputusan BPD beserta riwayat pembahasannya dan berkas dokumennya (dapat dicetak).</li>
-                        <li><strong>Arsip Surat</strong> mencatat surat masuk/keluar lengkap dengan berkas lampirannya.</li>
-                        <li><strong>Buku Administrasi</strong> menyusun lima buku administrasi BPD (agenda, ekspedisi, keputusan, kegiatan, anggota) secara otomatis dari data yang sudah dicatat di modul lain — siap cetak, tidak perlu diisi ulang manual.</li>
+                        <li><strong>Register Produk Hukum</strong> mencatat Perdes/Keputusan BPD beserta riwayat pembahasannya dan berkas dokumennya (dapat dicetak), serta tombol <strong>Laporan Kinerja</strong> — rekap tahunan pelaksanaan tugas BPD (aspirasi, rapat, produk hukum, temuan pengawasan) siap cetak sebagai pertanggungjawaban publik.</li>
+                        <li><strong>Buku Administrasi</strong> menyusun buku administrasi BPD (agenda, ekspedisi, keputusan, kegiatan, anggota, <strong>Keputusan Musyawarah Desa</strong>, <strong>Keputusan Musrenbangdes</strong>, dan <strong>Register Pengawasan &amp; Tindak Lanjut</strong>) secara otomatis dari data yang sudah dicatat di modul lain — siap cetak, tidak perlu diisi ulang manual.</li>
                         <li>Mencatat/mengubah/menghapus pada modul ini dibatasi untuk pengurus inti; staf lain dan Pemerintah Desa hanya dapat melihat (bagian dari transparansi kelembagaan).</li>
                     </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#s5b">
+                    <i class="bi bi-boxes me-2"></i>Inventaris, Keuangan BPD &amp; Buku Tamu
+                </button>
+            </h2>
+            <div id="s5b" class="accordion-collapse collapse" data-bs-parent="#panduanStaf">
+                <div class="accordion-body small">
+                    <ol class="mb-2">
+                        <li>Buka menu <strong>Inventaris BPD</strong>, <strong>Keuangan BPD</strong>, atau <strong>Buku Tamu</strong> di grup "Produk Hukum & Administrasi".</li>
+                        <li>Tekan <strong>Tambah</strong> untuk mencatat data baru lewat jendela pop-up — tidak perlu pindah halaman.</li>
+                        <li>Gunakan ikon pensil untuk mengubah dan ikon tempat sampah untuk menghapus data yang sudah tercatat.</li>
+                        <li>Tekan <strong>Cetak</strong> untuk mendapatkan lembar buku resmi siap tanda tangan Ketua BPD.</li>
+                    </ol>
+                    <ul class="mb-0">
+                        <li><strong>Inventaris BPD</strong>: barang/aset milik BPD sendiri (bukan aset desa — itu ada di Monitoring APBDes) beserta asal perolehan dan riwayat penghapusannya.</li>
+                        <li><strong>Keuangan BPD</strong>: kas operasional BPD sendiri (tunjangan, ATK, konsumsi rapat) — terpisah dari APBDes desa; total penerimaan dan pengeluaran dihitung otomatis per tahun.</li>
+                        <li><strong>Buku Tamu</strong>: catatan kunjungan tamu ke Sekretariat BPD; kolom tanda tangan sengaja dikosongkan saat cetak untuk diisi tamu langsung.</li>
+                        <li>Ketiganya dapat dilihat semua staf, tetapi mencatat/mengubah/menghapus khusus pengurus inti.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#s5c">
+                    <i class="bi bi-newspaper me-2"></i>Artikel &amp; Pengumuman
+                </button>
+            </h2>
+            <div id="s5c" class="accordion-collapse collapse" data-bs-parent="#panduanStaf">
+                <div class="accordion-body small">
+                    <ol class="mb-2">
+                        <li>Buka menu <strong>Artikel</strong>, lalu tekan <strong>Tambah Artikel</strong> (khusus pengurus inti).</li>
+                        <li>Tulis judul, ringkasan singkat (opsional), dan isi artikel memakai Markdown (<code>**tebal**</code>, <code># Judul</code>, <code>- daftar</code>, dan sebagainya).</li>
+                        <li>Unggah gambar sampul bila perlu — opsional, tapi akan tampil di kartu artikel pada halaman publik.</li>
+                        <li>Pilih status <strong>Draf</strong> untuk menyiapkan tulisan dulu, atau <strong>Terbit</strong> agar langsung tampil ke warga; tanggal terbit juga bisa dijadwalkan ke masa depan.</li>
+                        <li>Artikel berstatus Terbit otomatis muncul di beranda dan halaman "Artikel" publik — tidak perlu langkah tambahan.</li>
+                    </ol>
+                    <p class="mb-0 text-muted">Semua staf yang masuk dapat melihat daftar artikel (termasuk draf), tetapi menulis/mengubah/menghapus hanya bisa dilakukan pengurus inti.</p>
                 </div>
             </div>
         </div>
@@ -127,6 +194,8 @@
                 <div class="accordion-body small">
                     <ul class="mb-0">
                         <li><strong>Struktur Organisasi</strong> menampilkan bagan kepengurusan; perubahan bagan dan data pengurus/bidang dikelola pengurus inti.</li>
+                        <li>Saat masa kepengurusan berganti, tekan <strong>Arsipkan &amp; Mulai Baru</strong> untuk menutup periode lama dan memulai periode baru. Susunan lama tetap tersimpan sebagai arsip (hanya baca) dan tetap bisa dilihat publik.</li>
+                        <li>Pada daftar "Periode Sebelumnya", tekan <strong>Serah Terima</strong> untuk mencetak Berita Acara Serah Terima Arsip BPD — nama Ketua lama/baru dan rincian jumlah arsip (surat, produk hukum, Keputusan BPD, rapat) terisi otomatis, tinggal ditandatangani kedua pihak.</li>
                         <li><strong>Akun Pengguna</strong> (khusus Ketua BPD & Superadmin): membuat, mengubah, dan menghapus akun staf BPD.</li>
                     </ul>
                 </div>

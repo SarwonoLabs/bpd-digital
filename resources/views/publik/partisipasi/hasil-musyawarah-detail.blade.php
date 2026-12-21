@@ -5,7 +5,7 @@
 @section('content')
 <div class="container py-5">
     <div class="row justify-content-center">
-        <div class="col-lg-8">
+        <div class="col-12 col-lg-8">
             <div class="mb-3">
                 <a href="{{ route('publik.partisipasi.hasil-musyawarah') }}" class="small text-muted"><i class="bi bi-arrow-left me-1"></i>Kembali ke daftar hasil musyawarah</a>
             </div>

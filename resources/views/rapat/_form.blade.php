@@ -8,7 +8,7 @@
 
 <div class="mb-3">
     <label class="form-label small">Jenis</label>
-    <select name="jenis" class="form-select @error('jenis') is-invalid @enderror" required data-tampil-jika="kegiatan_luar" data-target="#blokPenyelenggara">
+    <select id="selectJenisRapat" name="jenis" class="form-select @error('jenis') is-invalid @enderror" required data-tampil-jika="kegiatan_luar" data-target="#blokPenyelenggara">
         @foreach ($jenisList as $value => $label)
             <option value="{{ $value }}" @selected(old('jenis', $rapat?->jenis) === $value)>{{ $label }}</option>
         @endforeach
@@ -22,6 +22,22 @@
     @error('penyelenggara')<div class="invalid-feedback">{{ $message }}</div>@enderror
     <div class="form-text">BPD hadir sebagai undangan. Nanti dapat dilengkapi dokumentasi foto, notulen, dan daftar hadir.</div>
 </div>
+
+<div id="blokKategoriMusdes" class="mb-3 {{ old('jenis', $rapat?->jenis) === 'musyawarah_desa' ? '' : 'd-none' }}">
+    <label class="form-label small">Kategori Musdes <span class="text-muted">(untuk Buku Keputusan Musyawarah Desa / Musrenbangdes)</span></label>
+    <select name="kategori_musdes" class="form-select @error('kategori_musdes') is-invalid @enderror">
+        @foreach (\App\Models\Rapat::KATEGORI_MUSDES as $value => $label)
+            <option value="{{ $value }}" @selected(old('kategori_musdes', $rapat?->kategori_musdes ?? \App\Models\Rapat::KATEGORI_MUSDES_STRATEGIS) === $value)>{{ $label }}</option>
+        @endforeach
+    </select>
+    @error('kategori_musdes')<div class="invalid-feedback">{{ $message }}</div>@enderror
+</div>
+
+<script nonce="{{ csp_nonce() }}">
+    document.getElementById('selectJenisRapat')?.addEventListener('change', function (e) {
+        document.getElementById('blokKategoriMusdes')?.classList.toggle('d-none', e.target.value !== 'musyawarah_desa');
+    });
+</script>
 
 <div class="row g-2 mb-3">
     <div class="col-sm-4">

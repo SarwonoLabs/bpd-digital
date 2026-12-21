@@ -16,9 +16,6 @@
             font-family: "Times New Roman", Times, serif;
             color: #111;
         }
-        .kop-surat { text-align: center; border-bottom: 3px double #111; padding-bottom: 1rem; margin-bottom: 1.5rem; }
-        .kop-surat h1 { font-size: 1.1rem; font-weight: 700; margin: 0; text-transform: uppercase; }
-        .kop-surat p { font-size: .85rem; margin: 0; }
         .judul-dokumen { text-align: center; margin-bottom: 1.5rem; }
         .judul-dokumen h2 { font-size: 1rem; font-weight: 700; text-decoration: underline; margin-bottom: .25rem; text-transform: uppercase; }
         .isi-dokumen { font-size: .95rem; line-height: 1.7; white-space: pre-line; min-height: 150px; }
@@ -36,11 +33,7 @@
 </head>
 <body>
     <div class="lembar-cetak">
-        <div class="kop-surat">
-            <h1>Badan Permusyawaratan Desa {{ setting('identitas.nama_desa') }}</h1>
-            <p>Kecamatan {{ setting('identitas.kecamatan') }}, Kabupaten {{ setting('identitas.kabupaten') }}</p>
-            <p>{{ setting('identitas.alamat') }}</p>
-        </div>
+        <x-kop-surat />
 
         <div class="judul-dokumen">
             <h2>{{ $produkHukum->labelJenis() }}@if ($produkHukum->nomor) NOMOR {{ $produkHukum->nomor }}@endif</h2>
@@ -68,6 +61,7 @@
             <i class="bi bi-printer me-1"></i>Cetak / Simpan sebagai PDF
         </button>
         <a href="{{ route('administrasi.produk-hukum.show', $produkHukum) }}" class="btn btn-outline-secondary btn-sm">Kembali</a>
+        <x-kontrol-kop-surat />
     </div>
 </body>
 </html>

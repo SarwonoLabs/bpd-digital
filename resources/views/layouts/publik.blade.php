@@ -7,6 +7,20 @@
     <title>@yield('title', 'Beranda') — {{ config('app.name') }}</title>
     <link rel="icon" type="image/png" href="{{ gambar_pengaturan('identitas.favicon', 'assets/images/logo-bpd.png') }}">
     @vite(['resources/scss/app.scss', 'resources/js/app.js'])
+
+    {{-- Tema publik non-Default bisa mengubah warna tampilan tanpa build ulang
+         aset — lihat resources/scss/app.scss (:root --tema-warna-utama/-muda)
+         & App\Support\TemaService. Tema Default tidak punya opsi warna ini,
+         jadi tidak menimpa apa-apa di sini. --}}
+    @php($opsiWarnaTema = collect(\App\Support\TemaService::aktif()['pengaturan'] ?? [])->pluck('key')->intersect(['warna_utama', 'warna_muda']))
+    @if ($opsiWarnaTema->isNotEmpty())
+        <style nonce="{{ csp_nonce() }}">
+            :root {
+                @if ($opsiWarnaTema->contains('warna_utama'))--tema-warna-utama: {{ tema_opsi('warna_utama') }};@endif
+                @if ($opsiWarnaTema->contains('warna_muda'))--tema-warna-muda: {{ tema_opsi('warna_muda') }};@endif
+            }
+        </style>
+    @endif
 </head>
 <body>
     {{-- Di beranda navbar transparan di atas hero (gambar penuh sampai ke
@@ -27,8 +41,12 @@
                             <i class="bi bi-house-door-fill me-1"></i>Beranda
                         </a>
                     </li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('beranda') }}#fitur"><i class="bi bi-grid me-1"></i>Fitur</a></li>
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('publik.struktur') ? 'active' : '' }}" href="{{ route('publik.struktur') }}"><i class="bi bi-diagram-3 me-1"></i>Struktur</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('publik.artikel.*') ? 'active' : '' }}" href="{{ route('publik.artikel.index') }}">
+                            <i class="bi bi-newspaper me-1"></i>Artikel
+                        </a>
+                    </li>
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('publik.partisipasi.*') ? 'active' : '' }}" href="{{ route('publik.partisipasi.index') }}">
                             <i class="bi bi-people me-1"></i>Partisipasi
@@ -101,8 +119,8 @@
                     <h6 class="footer-heading">Menu</h6>
                     <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
                         <li><a href="{{ route('beranda') }}">Beranda</a></li>
-                        <li><a href="{{ route('beranda') }}#fitur">Fitur</a></li>
                         <li><a href="{{ route('publik.struktur') }}">Struktur BPD</a></li>
+                        <li><a href="{{ route('publik.artikel.index') }}">Artikel</a></li>
                         <li><a href="{{ route('publik.partisipasi.index') }}">Partisipasi Masyarakat</a></li>
                         <li><a href="{{ route('publik.aspirasi.cek-status') }}">Cek Status Aspirasi</a></li>
                         <li><a href="{{ route('publik.panduan') }}">Panduan</a></li>

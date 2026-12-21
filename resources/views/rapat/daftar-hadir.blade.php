@@ -56,9 +56,13 @@
             <label class="small text-muted mb-0" for="kosong">Baris kosong</label>
             <input type="number" id="kosong" name="kosong" min="0" max="30" value="{{ $kosong }}" class="form-control form-control-sm" style="width:4.5rem" data-kirim-otomatis>
         </form>
+        <x-kontrol-kop-surat />
+        <x-kontrol-pengesahan />
     </div>
 
     <div class="lembar-hadir">
+        <x-kop-surat />
+
         <h1>Daftar Hadir BPD</h1>
 
         <table class="info-rapat">
@@ -100,6 +104,8 @@
         @if ($baris->isEmpty())
             <p class="text-center small mt-3">Belum ada nama. Tambahkan peserta rapat, atau isi susunan BPD.</p>
         @endif
+
+        <x-blok-pengesahan />
     </div>
 </body>
 </html>

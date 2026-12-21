@@ -55,57 +55,57 @@
 @endif
 
 <div class="row g-3 mb-4">
-    <div class="col-6 col-lg">
-        <div class="stat-card">
+    <div class="col-6 col-md-4 col-xl-3">
+        <a href="{{ route('aspirasi.index') }}" class="stat-card">
             <div class="stat-icon bg-primary-subtle text-primary mb-2"><i class="bi bi-inbox"></i></div>
             <div class="stat-value">{{ $totalAspirasi }}</div>
-            <div class="stat-label">Total Aspirasi</div>
-        </div>
+            <div class="stat-label">Total Aspirasi <i class="bi bi-arrow-right"></i></div>
+        </a>
     </div>
-    <div class="col-6 col-lg">
-        <div class="stat-card">
+    <div class="col-6 col-md-4 col-xl-3">
+        <a href="{{ route('aspirasi.index', ['status' => 'berjalan']) }}" class="stat-card">
             <div class="stat-icon bg-warning-subtle text-warning mb-2"><i class="bi bi-hourglass-split"></i></div>
             <div class="stat-value">{{ $totalBerjalan }}</div>
-            <div class="stat-label">Sedang Berjalan</div>
-        </div>
+            <div class="stat-label">Sedang Berjalan <i class="bi bi-arrow-right"></i></div>
+        </a>
     </div>
-    <div class="col-6 col-lg">
-        <div class="stat-card">
+    <div class="col-6 col-md-4 col-xl-3">
+        <a href="{{ route('aspirasi.index', ['status' => \App\Models\Aspirasi::STATUS_SELESAI]) }}" class="stat-card">
             <div class="stat-icon bg-success-subtle text-success mb-2"><i class="bi bi-check-circle"></i></div>
             <div class="stat-value">{{ $totalSelesai }}</div>
-            <div class="stat-label">Selesai</div>
-        </div>
+            <div class="stat-label">Selesai <i class="bi bi-arrow-right"></i></div>
+        </a>
     </div>
-    <div class="col-6 col-lg">
-        <div class="stat-card">
+    <div class="col-6 col-md-4 col-xl-3">
+        <a href="#tindak-lanjut-terbuka" class="stat-card">
             <div class="stat-icon bg-danger-subtle text-danger mb-2"><i class="bi bi-list-task"></i></div>
             <div class="stat-value">{{ $totalTindakLanjutTerbuka }}</div>
-            <div class="stat-label">Tindak Lanjut Terbuka</div>
-        </div>
+            <div class="stat-label">Tindak Lanjut Terbuka <i class="bi bi-arrow-down"></i></div>
+        </a>
     </div>
-    <div class="col-6 col-lg">
-        <div class="stat-card">
+    <div class="col-6 col-md-4 col-xl-3">
+        <a href="#temuan-menunggu-tanggapan" class="stat-card">
             <div class="stat-icon bg-info-subtle text-info mb-2"><i class="bi bi-cone-striped"></i></div>
             <div class="stat-value">{{ $totalTemuanMenungguTanggapan }}</div>
-            <div class="stat-label">{{ auth()->user()->isPemerintahDesa() ? 'Menunggu Tanggapan Anda' : 'Temuan Menunggu Pemdes' }}</div>
-        </div>
+            <div class="stat-label">{{ auth()->user()->isPemerintahDesa() ? 'Menunggu Tanggapan Anda' : 'Temuan Menunggu Pemdes' }} <i class="bi bi-arrow-down"></i></div>
+        </a>
     </div>
     @if (auth()->user()->isPengurusInti())
-        <div class="col-6 col-lg">
-            <div class="stat-card">
+        <div class="col-6 col-md-4 col-xl-3">
+            <a href="{{ route('anggaran.index').'#program-anggaran' }}" class="stat-card">
                 <div class="stat-icon bg-primary-subtle text-primary mb-2"><i class="bi bi-bar-chart-line"></i></div>
                 <div class="stat-value">{{ $totalProgramMenungguVerifikasi }}</div>
-                <div class="stat-label">Realisasi Menunggu Verifikasi</div>
-            </div>
+                <div class="stat-label">Realisasi Menunggu Verifikasi <i class="bi bi-arrow-right"></i></div>
+            </a>
         </div>
     @endif
     @unless (auth()->user()->isPemerintahDesa())
-        <div class="col-6 col-lg">
-            <div class="stat-card">
+        <div class="col-6 col-md-4 col-xl-3">
+            <a href="{{ route('usulan-pembangunan.index', ['status' => \App\Models\UsulanPembangunan::STATUS_DITERIMA]) }}" class="stat-card">
                 <div class="stat-icon bg-success-subtle text-success mb-2"><i class="bi bi-signpost-split"></i></div>
                 <div class="stat-value">{{ $totalUsulanPembangunanBaru }}</div>
-                <div class="stat-label">Usulan Pembangunan Baru</div>
-            </div>
+                <div class="stat-label">Usulan Pembangunan Baru <i class="bi bi-arrow-right"></i></div>
+            </a>
         </div>
     @endunless
 </div>
@@ -160,7 +160,7 @@
         </div>
     </div>
     <div class="col-lg-6">
-        <div class="stat-card h-100">
+        <div class="stat-card h-100" id="tindak-lanjut-terbuka">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <h2 class="h6 fw-bold mb-0">Tindak Lanjut Belum Selesai</h2>
                 <a href="{{ route('rapat.index') }}" class="small">Lihat semua rapat</a>
@@ -187,7 +187,7 @@
 
 <div class="row g-3 mt-1">
     <div class="col-12">
-        <div class="stat-card">
+        <div class="stat-card" id="temuan-menunggu-tanggapan">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <h2 class="h6 fw-bold mb-0">
                     {{ auth()->user()->isPemerintahDesa() ? 'Temuan Menunggu Tanggapan Anda' : 'Temuan Menunggu Tanggapan Pemdes' }}

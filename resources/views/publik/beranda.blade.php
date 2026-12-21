@@ -34,16 +34,10 @@
 
     <div class="container hero-content">
         <div class="row align-items-center g-4">
-            <div class="col-lg-7 col-xl-6">
-                <h1 class="hero-title">
-                    BPD Digital<br>Desa {{ setting('identitas.nama_desa') }}
-                </h1>
+            <div class="col-12 col-lg-7 col-xl-6">
+                <h1 class="hero-title" style="white-space: pre-line">{{ setting('beranda.judul', \App\Models\Pengaturan::judulBerandaBawaan()) }}</h1>
                 <p class="hero-subtitle">{{ setting('identitas.tagline') }}</p>
-                <p class="hero-desc">
-                    Sistem Informasi Badan Permusyawaratan Desa untuk menampung aspirasi,
-                    mendukung musyawarah, mengawal pembangunan, dan meningkatkan partisipasi
-                    masyarakat.
-                </p>
+                <p class="hero-desc" style="white-space: pre-line">{{ setting('beranda.deskripsi', \App\Models\Pengaturan::BERANDA_DESKRIPSI_BAWAAN) }}</p>
                 <div class="d-flex flex-wrap gap-3">
                     <a href="{{ route('publik.aspirasi.ajukan') }}" class="btn btn-primary btn-hero">
                         <i class="bi bi-send-fill me-2"></i>Ajukan Aspirasi<i class="bi bi-arrow-right ms-3"></i>
@@ -56,7 +50,7 @@
             <div class="col-lg-5 col-xl-6 d-none d-lg-flex justify-content-end align-self-start">
                 <figure class="quote-card mb-0">
                     <i class="bi bi-quote quote-icon"></i>
-                    <blockquote class="mb-3">Aspirasi masyarakat adalah dasar bagi pembangunan desa yang lebih maju.</blockquote>
+                    <blockquote class="mb-3">{{ setting('beranda.kutipan', \App\Models\Pengaturan::BERANDA_KUTIPAN_BAWAAN) }}</blockquote>
                     <figcaption>BPD Desa {{ setting('identitas.nama_desa') }}</figcaption>
                 </figure>
             </div>
@@ -67,23 +61,28 @@
          tengah, sapuan hijau di kanan dengan garis terang di atasnya, foto
          desa tetap terlihat di antara keduanya. --}}
     <svg class="hero-wave" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+        {{-- Warna gradien dekorasi ini sengaja ditarik dari --tema-warna-utama/
+             --tema-warna-muda (lihat resources/scss/app.scss) lewat style=""
+             (bukan atribut stop-color="" biasa, supaya var()/color-mix() pasti
+             diproses sebagai CSS) — jadi ikut berubah saat tema tampilan
+             publik diganti/warnanya diubah lewat Pengaturan Tema. --}}
         <defs>
             <linearGradient id="pitaKiri" gradientUnits="userSpaceOnUse" x1="0" x2="790" y1="0" y2="0">
-                <stop offset="0" stop-color="#0b4a34" />
-                <stop offset=".22" stop-color="#14663f" />
-                <stop offset=".42" stop-color="#3f9a5a" />
-                <stop offset=".62" stop-color="#a5d07a" />
-                <stop offset="1" stop-color="#eef6e2" stop-opacity="0" />
+                <stop offset="0" style="stop-color: var(--tema-warna-utama)" />
+                <stop offset=".22" style="stop-color: color-mix(in srgb, var(--tema-warna-utama) 80%, white)" />
+                <stop offset=".42" style="stop-color: color-mix(in srgb, var(--tema-warna-utama) 45%, white)" />
+                <stop offset=".62" style="stop-color: color-mix(in srgb, var(--tema-warna-utama) 15%, white)" />
+                <stop offset="1" style="stop-color: color-mix(in srgb, var(--tema-warna-utama) 5%, white)" stop-opacity="0" />
             </linearGradient>
             <linearGradient id="garisTerang" gradientUnits="userSpaceOnUse" x1="700" x2="1440" y1="0" y2="0">
                 <stop offset="0" stop-color="#ffffff" stop-opacity=".2" />
-                <stop offset=".4" stop-color="#f4f8e6" />
-                <stop offset="1" stop-color="#d9ebb4" />
+                <stop offset=".4" style="stop-color: color-mix(in srgb, var(--tema-warna-muda) 55%, white)" />
+                <stop offset="1" style="stop-color: color-mix(in srgb, var(--tema-warna-muda) 85%, white)" />
             </linearGradient>
             <linearGradient id="sapuanKanan" gradientUnits="userSpaceOnUse" x1="880" x2="1440" y1="0" y2="0">
-                <stop offset="0" stop-color="#b5d98a" />
-                <stop offset=".4" stop-color="#4caf50" />
-                <stop offset="1" stop-color="#0b5a3f" />
+                <stop offset="0" style="stop-color: color-mix(in srgb, var(--tema-warna-utama) 20%, white)" />
+                <stop offset=".4" style="stop-color: color-mix(in srgb, var(--tema-warna-utama) 60%, white)" />
+                <stop offset="1" style="stop-color: var(--tema-warna-utama)" />
             </linearGradient>
         </defs>
         <path fill="url(#pitaKiri)" d="M0,38 C80,58 160,100 236,120 C420,96 600,104 790,132 C600,122 420,120 240,134 C170,150 80,175 0,188 Z" />
@@ -115,7 +114,7 @@
 
         <div class="row g-3 g-lg-4">
             @foreach ($layanan as $item)
-                <div class="col-md-6 col-lg-4">
+                <div class="col-12 col-md-6 col-lg-4">
                     <a href="{{ $item['url'] }}" class="service-card">
                         <span class="service-icon"><i class="bi {{ $item['ikon'] }}"></i></span>
                         <span class="service-body">
@@ -130,23 +129,58 @@
 
         <div class="stats-bar mt-4">
             @foreach ([
-                ['ikon' => 'bi-chat-dots-fill', 'nilai' => $totalAspirasiTahunIni, 'label' => 'Aspirasi Masuk Tahun Ini'],
-                ['ikon' => 'bi-check-circle-fill', 'nilai' => $totalDitindaklanjuti, 'label' => 'Sedang Ditindaklanjuti'],
-                ['ikon' => 'bi-people-fill', 'nilai' => $totalRapat, 'label' => 'Kegiatan Musyawarah dan Rapat'],
-                ['ikon' => 'bi-building-fill-gear', 'nilai' => $totalPembangunan, 'label' => 'Kegiatan Pembangunan Dipantau'],
-                ['ikon' => 'bi-file-earmark-text-fill', 'nilai' => $totalDokumenPublik, 'label' => 'Dokumen Publik Tersedia'],
+                ['ikon' => 'bi-chat-dots-fill', 'nilai' => $totalAspirasiTahunIni, 'label' => 'Aspirasi Masuk Tahun Ini', 'url' => route('publik.aspirasi.ajukan')],
+                ['ikon' => 'bi-check-circle-fill', 'nilai' => $totalDitindaklanjuti, 'label' => 'Sedang Ditindaklanjuti', 'url' => route('publik.aspirasi.ajukan')],
+                ['ikon' => 'bi-people-fill', 'nilai' => $totalRapat, 'label' => 'Kegiatan Musyawarah dan Rapat', 'url' => route('publik.partisipasi.musdes')],
+                ['ikon' => 'bi-building-fill-gear', 'nilai' => $totalPembangunan, 'label' => 'Kegiatan Pembangunan Dipantau', 'url' => route('login'), 'judul' => 'Rinciannya ada di aplikasi staf BPD — masuk untuk melihat'],
+                ['ikon' => 'bi-file-earmark-text-fill', 'nilai' => $totalDokumenPublik, 'label' => 'Dokumen Publik Tersedia', 'url' => route('login'), 'judul' => 'Rinciannya ada di aplikasi staf BPD — masuk untuk melihat'],
             ] as $stat)
-                <div class="stats-item">
+                <a href="{{ $stat['url'] }}" class="stats-item" @if (($stat['judul'] ?? null)) title="{{ $stat['judul'] }}" @endif>
                     <i class="bi {{ $stat['ikon'] }} stats-icon"></i>
                     <div>
                         <div class="stats-value">{{ $stat['nilai'] }}</div>
-                        <div class="stats-label">{{ $stat['label'] }}</div>
+                        <div class="stats-label">{{ $stat['label'] }} <i class="bi bi-arrow-right"></i></div>
                     </div>
-                </div>
+                </a>
             @endforeach
         </div>
     </div>
 </section>
+
+@if ($artikelTerbaru->isNotEmpty())
+    <section class="layanan-section">
+        <div class="container">
+            <div class="text-center mb-4 mb-lg-5">
+                <h2 class="section-title">Artikel &amp; <span>Pengumuman Terbaru</span></h2>
+                <p class="text-muted mb-0">Informasi dan kegiatan terbaru dari BPD untuk warga.</p>
+            </div>
+
+            <div class="row g-4">
+                @foreach ($artikelTerbaru as $item)
+                    <div class="col-12 col-md-4">
+                        <a href="{{ route('publik.artikel.show', $item) }}" class="card border-0 shadow-sm h-100 text-decoration-none text-body">
+                            @if ($item->gambarSampulUrl())
+                                <img src="{{ $item->gambarSampulUrl() }}" alt="{{ $item->judul }}" class="card-img-top" style="height:10rem;object-fit:cover;">
+                            @else
+                                <div class="d-flex align-items-center justify-content-center bg-light" style="height:10rem;">
+                                    <i class="bi bi-newspaper fs-1 text-muted"></i>
+                                </div>
+                            @endif
+                            <div class="card-body p-3">
+                                <div class="text-muted small mb-1">{{ $item->tanggal_terbit?->translatedFormat('d F Y') }}</div>
+                                <h3 class="h6 fw-bold mb-0">{{ $item->judul }}</h3>
+                            </div>
+                        </a>
+                    </div>
+                @endforeach
+            </div>
+
+            <div class="text-center mt-4">
+                <a href="{{ route('publik.artikel.index') }}" class="btn btn-outline-primary btn-sm">Lihat Semua Artikel</a>
+            </div>
+        </div>
+    </section>
+@endif
 
 <section class="cta-section">
     <div class="container">
@@ -164,8 +198,8 @@
             </svg>
 
             <svg class="cta-illustration" viewBox="0 0 230 175" aria-hidden="true">
-                <rect x="72" y="8" width="86" height="152" rx="14" fill="#ffffff" stroke="#0b4a34" stroke-width="6" />
-                <rect x="100" y="16" width="30" height="4" rx="2" fill="#0b4a34" />
+                <rect x="72" y="8" width="86" height="152" rx="14" fill="#ffffff" style="stroke: var(--tema-warna-utama)" stroke-width="6" />
+                <rect x="100" y="16" width="30" height="4" rx="2" style="fill: var(--tema-warna-utama)" />
                 <rect x="86" y="34" width="56" height="7" rx="3.5" fill="#dde6e0" />
                 <rect x="86" y="48" width="44" height="7" rx="3.5" fill="#dde6e0" />
                 <rect x="86" y="62" width="52" height="7" rx="3.5" fill="#dde6e0" />
@@ -174,9 +208,9 @@
                 <rect x="86" y="112" width="56" height="8" rx="4" fill="#b7dcc0" />
                 <rect x="86" y="126" width="40" height="8" rx="4" fill="#b7dcc0" />
 
-                <circle cx="156" cy="62" r="32" fill="#0b4a34" stroke="#ffffff" stroke-width="4" />
+                <circle cx="156" cy="62" r="32" style="fill: var(--tema-warna-utama)" stroke="#ffffff" stroke-width="4" />
                 <path d="M139 63 L173 47 L164 81 L156 68 Z" fill="#ffffff" />
-                <path d="M156 68 L173 47" stroke="#0b4a34" stroke-width="2" />
+                <path d="M156 68 L173 47" style="stroke: var(--tema-warna-utama)" stroke-width="2" />
 
                 <path d="M196 14 l2.6 6.4 6.4 2.6 -6.4 2.6 -2.6 6.4 -2.6 -6.4 -6.4 -2.6 6.4 -2.6 z" fill="#7cb342" />
                 <circle cx="44" cy="40" r="3" fill="#a5d6a7" />
@@ -189,7 +223,7 @@
                 <use href="#daun" fill="#2e7d32" transform="translate(168 166) rotate(38) scale(.74)" />
                 <use href="#daun" fill="#66bb6a" transform="translate(174 166) rotate(70) scale(.56)" />
                 <use href="#daun" fill="#81c784" transform="translate(190 166) rotate(62) scale(.46)" />
-                <path d="M18 167 H212" stroke="#0b4a34" stroke-width="3" stroke-linecap="round" />
+                <path d="M18 167 H212" style="stroke: var(--tema-warna-utama)" stroke-width="3" stroke-linecap="round" />
             </svg>
 
             <div class="cta-text">

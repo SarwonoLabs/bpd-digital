@@ -9,6 +9,9 @@
         <p class="text-muted small mb-0">Register Perdes, rancangan Perdes, Keputusan BPD, dan tata tertib.</p>
     </div>
     <div class="d-flex align-items-center gap-2">
+        <a href="{{ route('administrasi.laporan-kinerja', ['tahun' => $tahun]) }}" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-clipboard-data me-1"></i>Laporan Kinerja
+        </a>
         <a href="{{ route('buku.index') }}" class="btn btn-outline-secondary btn-sm">
             <i class="bi bi-journal-text me-1"></i>Buku Administrasi
         </a>

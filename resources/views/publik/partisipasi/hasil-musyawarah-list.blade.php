@@ -5,7 +5,7 @@
 @section('content')
 <div class="container py-5">
     <div class="row justify-content-center">
-        <div class="col-lg-8">
+        <div class="col-12 col-lg-8">
             <h1 class="h4 fw-bold mb-1">Hasil Musyawarah Desa</h1>
             <p class="text-muted small mb-4">Keputusan Musyawarah Desa yang telah dipublikasikan BPD untuk warga.</p>
 

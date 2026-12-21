@@ -8,8 +8,17 @@
   --topbar-height: 64px;
 }
 
+html {
+  // Jaring pengaman: kalau ada elemen (dekorasi/teks panjang) yang
+  // melebihi lebar layar, jangan sampai seluruh halaman bisa digeser
+  // ke samping — potong saja kelebihannya.
+  overflow-x: hidden;
+}
+
 body {
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  max-width: 100vw;
 }
 
 a {
@@ -150,6 +159,34 @@ a {
 
   .stat-value { font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
   .stat-label { color: #6b7a72; font-size: .82rem; }
+
+  // Supaya saat dituju lewat tautan #anchor, isinya tidak tertutup topbar sticky.
+  &[id] { scroll-margin-top: calc(var(--topbar-height) + 1rem); }
+}
+
+// Kartu statistik yang bisa diklik (mengarah ke sumber datanya).
+a.stat-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(16, 38, 28, .08);
+    border-color: $primary;
+
+    .stat-label { color: $primary; }
+  }
+
+  .stat-label {
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+    transition: color .15s ease;
+
+    i { font-size: .7rem; opacity: .7; }
+  }
 }
 
 // ============================================================
@@ -201,8 +238,17 @@ a {
 // ============================================================
 // Halaman publik — navbar
 // ============================================================
+// $hijau-gelap/$hijau-muda jadi fallback nilai var() di bawah — supaya tema
+// tampilan publik non-Default (lihat App\Support\TemaService & tema_opsi())
+// bisa menimpa warna ini lewat <style> inline di layouts/publik.blade.php
+// tanpa perlu build ulang aset per tema.
 $hijau-gelap: #0b4a34;
 $hijau-muda: #e7f3ec;
+
+:root {
+  --tema-warna-utama: #{$hijau-gelap};
+  --tema-warna-muda: #{$hijau-muda};
+}
 
 .public-navbar {
   background: #fff;
@@ -213,7 +259,7 @@ $hijau-muda: #e7f3ec;
   .brand-name {
     font-weight: 800;
     font-size: 1.25rem;
-    color: $hijau-gelap;
+    color: var(--tema-warna-utama);
     letter-spacing: -.01em;
   }
 
@@ -226,7 +272,7 @@ $hijau-muda: #e7f3ec;
     &:hover { color: $primary; }
 
     &.active {
-      color: $hijau-gelap;
+      color: var(--tema-warna-utama);
       font-weight: 700;
 
       @include media-breakpoint-up(lg) {
@@ -248,8 +294,8 @@ $hijau-muda: #e7f3ec;
     padding: .65rem 1.4rem;
     border-radius: .6rem;
     font-weight: 600;
-    background: $hijau-gelap;
-    border-color: $hijau-gelap;
+    background: var(--tema-warna-utama);
+    border-color: var(--tema-warna-utama);
     box-shadow: 0 8px 18px rgba(11, 74, 52, .25);
 
     &:hover { background: $primary; border-color: $primary; }
@@ -279,7 +325,10 @@ $hijau-muda: #e7f3ec;
 .brand-logo {
   height: 52px;
   width: auto;
+  transition: transform .6s ease;
 }
+
+.navbar-brand:hover .brand-logo { transform: perspective(600px) rotateY(360deg); }
 
 // ============================================================
 // Beranda — hero gambar penuh + gelombang
@@ -325,12 +374,13 @@ $hijau-muda: #e7f3ec;
   .hero-content { position: relative; z-index: 2; }
 
   .hero-title {
-    color: $hijau-gelap;
+    color: var(--tema-warna-utama);
     font-weight: 800;
     line-height: 1.08;
     letter-spacing: -.02em;
     font-size: clamp(2.2rem, 1.3rem + 2.8vw, 3.6rem);
     margin-bottom: 1rem;
+    overflow-wrap: break-word;
   }
 
   .hero-subtitle {
@@ -339,6 +389,7 @@ $hijau-muda: #e7f3ec;
     font-size: clamp(1.15rem, 1rem + .6vw, 1.5rem);
     line-height: 1.3;
     margin-bottom: .75rem;
+    overflow-wrap: break-word;
   }
 
   .hero-desc {
@@ -347,6 +398,7 @@ $hijau-muda: #e7f3ec;
     font-size: 1.05rem;
     line-height: 1.6;
     margin-bottom: 1.75rem;
+    overflow-wrap: break-word;
   }
 
   .quote-card {
@@ -360,7 +412,7 @@ $hijau-muda: #e7f3ec;
 
     .quote-icon {
       display: block;
-      color: $hijau-gelap;
+      color: var(--tema-warna-utama);
       font-size: 2.6rem;
       line-height: .8;
       margin-bottom: .5rem;
@@ -404,8 +456,8 @@ $hijau-muda: #e7f3ec;
   font-size: 1rem;
 
   &.btn-primary {
-    background: $hijau-gelap;
-    border-color: $hijau-gelap;
+    background: var(--tema-warna-utama);
+    border-color: var(--tema-warna-utama);
     box-shadow: 0 10px 22px rgba(11, 74, 52, .28);
 
     &:hover { background: $primary; border-color: $primary; }
@@ -414,10 +466,10 @@ $hijau-muda: #e7f3ec;
 
 .btn-hero-outline {
   background: #fff;
-  color: $hijau-gelap;
-  border: 1.5px solid $hijau-gelap;
+  color: var(--tema-warna-utama);
+  border: 1.5px solid var(--tema-warna-utama);
 
-  &:hover { background: $hijau-gelap; color: #fff; }
+  &:hover { background: var(--tema-warna-utama); color: #fff; }
 }
 
 @include media-breakpoint-down(lg) {
@@ -449,11 +501,11 @@ $hijau-muda: #e7f3ec;
 
 .section-title {
   font-weight: 800;
-  color: $hijau-gelap;
+  color: var(--tema-warna-utama);
   font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem);
   margin-bottom: .5rem;
 
-  span { color: #1f8a55; }
+  span { color: color-mix(in srgb, var(--tema-warna-utama) 75%, white); }
 }
 
 .service-card {
@@ -480,8 +532,8 @@ $hijau-muda: #e7f3ec;
     width: 4rem;
     height: 4rem;
     border-radius: 50%;
-    background: $hijau-muda;
-    color: $hijau-gelap;
+    background: var(--tema-warna-muda);
+    color: var(--tema-warna-utama);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -506,7 +558,7 @@ $hijau-muda: #e7f3ec;
 
   .service-link {
     margin-top: auto;
-    color: $hijau-gelap;
+    color: var(--tema-warna-utama);
     font-weight: 700;
     font-size: .85rem;
   }
@@ -526,19 +578,35 @@ $hijau-muda: #e7f3ec;
     align-items: center;
     gap: .9rem;
     padding: .25rem 1.25rem;
+    border-radius: .75rem;
+    color: inherit;
+    text-decoration: none;
+    transition: background-color .15s ease;
 
     & + .stats-item { border-left: 1px solid rgba(16, 38, 28, .1); }
+
+    &:hover {
+      background-color: var(--tema-warna-muda);
+
+      .stats-label i { opacity: 1; transform: translateX(2px); }
+    }
   }
 
   .stats-icon {
     font-size: 2.1rem;
-    color: $hijau-gelap;
+    color: var(--tema-warna-utama);
     flex-shrink: 0;
   }
 
 
   .stats-value { font-weight: 800; font-size: 1.6rem; line-height: 1.1; color: #14281f; }
-  .stats-label { color: #5b6d64; font-size: .78rem; line-height: 1.35; }
+  .stats-label {
+    color: #5b6d64;
+    font-size: .78rem;
+    line-height: 1.35;
+
+    i { font-size: .68rem; opacity: 0; transition: opacity .15s ease, transform .15s ease; }
+  }
 }
 
 @include media-breakpoint-down(lg) {
@@ -579,7 +647,7 @@ $hijau-muda: #e7f3ec;
 
     h2 {
       font-weight: 800;
-      color: $hijau-gelap;
+      color: var(--tema-warna-utama);
       font-size: clamp(1.35rem, 1.1rem + .8vw, 1.75rem);
       margin-bottom: .5rem;
     }
@@ -623,13 +691,14 @@ $hijau-muda: #e7f3ec;
 // Footer publik
 // ============================================================
 .public-footer {
-  background: linear-gradient(180deg, #0d3b2a 0%, #0a3324 100%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tema-warna-utama) 88%, black) 0%, color-mix(in srgb, var(--tema-warna-utama) 72%, black) 100%);
   color: rgba(231, 239, 233, .8);
   padding: 2.75rem 0 1.25rem;
 
   a { color: rgba(231, 239, 233, .85); &:hover { color: #fff; } }
 
-  .brand-logo-footer { height: 92px; width: auto; }
+  .brand-logo-footer { height: 92px; width: auto; transition: transform .6s ease; }
+  .brand-logo-footer:hover { transform: perspective(600px) rotateY(360deg); }
 
   .footer-tagline {
     font-style: italic;

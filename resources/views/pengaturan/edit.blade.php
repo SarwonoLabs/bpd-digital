@@ -69,6 +69,41 @@
                 <button type="submit" class="btn btn-primary btn-sm">Simpan Identitas</button>
             </form>
         </div>
+
+        <div class="stat-card mt-4">
+            <h2 class="h6 fw-bold mb-3"><i class="bi bi-file-richtext me-1"></i>Konten Beranda Publik</h2>
+            <p class="text-muted small mb-3">
+                Judul, deskripsi, dan kutipan pada bagian atas beranda publik — ubah sesuai
+                keinginan desa masing-masing.
+            </p>
+
+            <form method="POST" action="{{ route('pengaturan.beranda') }}">
+                @csrf
+                @method('PUT')
+
+                <div class="mb-3">
+                    <label class="form-label small">Judul Hero</label>
+                    <textarea name="judul" class="form-control @error('judul') is-invalid @enderror" rows="2" required maxlength="150">{{ old('judul', $beranda['judul']) }}</textarea>
+                    <div class="form-text">Baris baru akan tampil sebagai baris baru.</div>
+                    @error('judul')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label small">Deskripsi Singkat</label>
+                    <textarea name="deskripsi" class="form-control @error('deskripsi') is-invalid @enderror" rows="3" required maxlength="500">{{ old('deskripsi', $beranda['deskripsi']) }}</textarea>
+                    @error('deskripsi')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label small">Kutipan</label>
+                    <textarea name="kutipan" class="form-control @error('kutipan') is-invalid @enderror" rows="2" required maxlength="300">{{ old('kutipan', $beranda['kutipan']) }}</textarea>
+                    <div class="form-text">Ditampilkan dalam kartu kutipan di sisi kanan beranda.</div>
+                    @error('kutipan')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-sm">Simpan Konten Beranda</button>
+            </form>
+        </div>
     </div>
 
     <div class="col-lg-6">

@@ -94,7 +94,7 @@
 </div>
 
 {{-- ================= Program & Realisasi ================= --}}
-<div class="stat-card mb-4">
+<div class="stat-card mb-4" id="program-anggaran">
     <h2 class="h6 fw-bold mb-3"><i class="bi bi-bar-chart-line me-1"></i>Program & Realisasi Anggaran</h2>
 
     {{-- Kartu, bukan tabel — baris program di sini punya terlalu banyak
